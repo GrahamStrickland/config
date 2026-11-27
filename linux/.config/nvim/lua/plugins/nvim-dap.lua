@@ -94,6 +94,31 @@ dap.configurations.c = {
 -- C++
 dap.configurations.cpp = dap.configurations.c
 
+-- C#
+dap.adapters.coreclr = {
+    type = "executable",
+    command = "netcoredbg",
+    args = { "--interpreter=vscode" },
+}
+
+dap.configurations.cs = {
+    {
+        name = "C#: launch process",
+        type = "coreclr",
+        request = "launch",
+        program = function()
+            return vim.fn.input("Path to dll: ", vim.fn.getcwd() .. "/bin/Debug/", "file")
+        end,
+        cwd = "${workspaceFolder}",
+    },
+    {
+        name = "C#: attach to process",
+        type = "coreclr",
+        request = "attach",
+        processId = require("dap.utils").pick_process,
+    },
+}
+
 -- Python
 dap_python.setup(get_python_path())
 dap_python.test_runner = "pytest"

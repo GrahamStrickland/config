@@ -1,5 +1,6 @@
 require("nvim-treesitter").install({
     "c",
+    "c_sharp",
     "cmake",
     "cpp",
     "javascript",
