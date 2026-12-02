@@ -90,7 +90,7 @@ dap.configurations.c = {
         type = "lldb",
         request = "launch",
         program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd(), "file")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
         end,
         cwd = "${workspaceFolder}",
         stopOnEntry = false,
@@ -101,7 +101,7 @@ dap.configurations.c = {
         type = "lldb",
         request = "launch",
         program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd(), "file")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
         end,
         args = function()
             local args_string = vim.fn.input("Arguments: ")
@@ -120,7 +120,7 @@ dap.configurations.cpp = {
         type = "lldb",
         request = "launch",
         program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd(), "file")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
         end,
         cwd = "${workspaceFolder}",
         stopOnEntry = false,
@@ -131,7 +131,7 @@ dap.configurations.cpp = {
         type = "lldb",
         request = "launch",
         program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd(), "file")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
         end,
         args = function()
             local args_string = vim.fn.input("Arguments: ")
@@ -142,56 +142,6 @@ dap.configurations.cpp = {
         showDisassembly = "never",
     },
 }
-
-local function vsdbg_path()
-    local standalone = vim.fs.joinpath(vim.fn.stdpath("data"), "vsdbg", "vsdbg.exe")
-    if vim.fn.executable(standalone) == 1 then
-        return standalone
-    end
-    local pattern = "~/.vscode/extensions/ms-vscode.cpptools-*/debugAdapters/vsdbg/bin/vsdbg.exe"
-    local found = vim.fn.glob(vim.fn.expand(pattern), true, true)
-    return found[#found] or standalone
-end
-
-dap.adapters.cppvsdbg = {
-    type = "executable",
-    command = vsdbg_path(),
-    args = { "--interpreter=vscode" },
-}
-
-local vsdbg_configurations = {
-    {
-        name = "C/C++: launch process (MSVC)",
-        type = "cppvsdbg",
-        request = "launch",
-        program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
-        end,
-        cwd = "${workspaceFolder}",
-        stopAtEntry = false,
-        console = "integratedTerminal",
-    },
-    {
-        name = "C/C++: launch process with arguments (MSVC)",
-        type = "cppvsdbg",
-        request = "launch",
-        program = function()
-            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\", "file")
-        end,
-        args = function()
-            local args_string = vim.fn.input("Arguments: ")
-            return vim.split(args_string, " ")
-        end,
-        cwd = "${workspaceFolder}",
-        stopAtEntry = false,
-        console = "integratedTerminal",
-    },
-}
-
-for i = #vsdbg_configurations, 1, -1 do
-    table.insert(dap.configurations.c, 1, vsdbg_configurations[i])
-    table.insert(dap.configurations.cpp, 1, vsdbg_configurations[i])
-end
 
 -- C#
 dap.adapters.coreclr = {
