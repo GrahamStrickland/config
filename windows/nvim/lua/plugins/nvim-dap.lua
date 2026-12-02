@@ -26,10 +26,44 @@ vim.fn.sign_define("DapLogPoint",
 vim.fn.sign_define("DapStopped",
     { text = "→", texthl = "DapStoppedSign", linehl = "DapStoppedLine", numhl = "DapStoppedSign" })
 
+-- LLVM's liblldb.dll links against python311.dll, so lldb-dap needs a
+-- Python 3.11 (ARM64) runtime on its PATH or it fails to start.
+local function python311_dir()
+    local candidates = vim.list_extend(
+        vim.fn.glob(vim.env.APPDATA .. "/uv/python/cpython-3.11*-windows-aarch64-none", true, true),
+        {
+            vim.env.LOCALAPPDATA .. "/Programs/Python/Python311-arm64",
+            "C:/Program Files/Python311-arm64",
+        }
+    )
+    for i = #candidates, 1, -1 do
+        if vim.uv.fs_stat(vim.fs.joinpath(candidates[i], "python311.dll")) then
+            return candidates[i]
+        end
+    end
+end
+
+local function lldb_env()
+    local dir = python311_dir()
+    if not dir then
+        return nil
+    end
+    -- uv.spawn() replaces the whole environment and wants "NAME=VALUE" strings
+    local env = {}
+    for name, value in pairs(vim.fn.environ()) do
+        if name:upper() == "PATH" then
+            value = dir .. ";" .. value
+        end
+        table.insert(env, name .. "=" .. value)
+    end
+    return env
+end
+
 dap.adapters.lldb = {
     type = "executable",
     command = "C:/Program Files/LLVM/bin/lldb-dap.exe",
     name = "lldb",
+    options = { env = lldb_env() },
 }
 
 -- Python setup
@@ -240,5 +274,37 @@ dap.configurations.python = {
         port = function()
             return tonumber(vim.fn.input("Port [5678]: ")) or 5678
         end,
+    },
+}
+
+-- Rust
+dap.configurations.rust = {
+    {
+        name = "Rust: launch process",
+        type = "lldb",
+        request = "launch",
+        program = function()
+            vim.fn.system("cargo build")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\target\\debug\\", "file")
+        end,
+        cwd = "${workspaceFolder}",
+        stopOnEntry = false,
+        showDisassembly = "never",
+    },
+    {
+        name = "Rust: launch process with arguments",
+        type = "lldb",
+        request = "launch",
+        program = function()
+            vim.fn.system("cargo build")
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "\\target\\debug\\", "file")
+        end,
+        args = function()
+            local args_string = vim.fn.input("Arguments: ")
+            return vim.split(args_string, " ")
+        end,
+        cwd = "${workspaceFolder}",
+        stopOnEntry = false,
+        showDisassembly = "never",
     },
 }

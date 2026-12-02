@@ -81,6 +81,33 @@ vim.lsp.config["ty"] = {
 }
 vim.lsp.enable({ "ty", "ruff" })
 
+-- Rust setup
+vim.lsp.config["rust_analyzer"] = {
+    workspace_required = true,
+    on_attach = function(_, bufnr)
+        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+    end,
+    settings = {
+        ["rust-analyzer"] = {
+            imports = {
+                granularity = {
+                    group = "module",
+                },
+                prefix = "self",
+            },
+            cargo = {
+                buildScripts = {
+                    enable = true,
+                },
+            },
+            procMacro = {
+                enable = true
+            },
+        }
+    },
+}
+vim.lsp.enable("rust_analyzer")
+
 -- QML setup
 vim.lsp.config("qmlls", { filetypes = { "qml" } })
 vim.lsp.enable("qmlls")

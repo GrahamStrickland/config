@@ -9,6 +9,7 @@ require("nvim-treesitter").install({
     "python",
     "qmldir",
     "qmljs",
+    "rust",
     "tsx",
     "typescript",
 })
