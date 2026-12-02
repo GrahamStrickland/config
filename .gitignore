@@ -1,5 +1,6 @@
 # neovim files
-**/autoload/
+**/autoload/*
+!**/autoload/db/
 **/plugged/
 **/backup/
 **/swap/
