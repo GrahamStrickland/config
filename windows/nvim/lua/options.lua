@@ -13,7 +13,6 @@ vim.opt.ignorecase = true                      -- Ignores case when searching pa
 vim.opt.smartcase = true                       -- Automatically switches to case-sensitive search if a capital letter is used
 vim.o.signcolumn = "yes"
 vim.o.laststatus = 3                           -- Use one status for all splits
-vim.o.cmdheight = 0                            -- Hide cmd entry when not in use
 vim.opt.completeopt = { "menu", "menuone", "noinsert", "noselect", "popup" }
 vim.diagnostic.config({ virtual_text = true }) -- Inline diagnostics
 
