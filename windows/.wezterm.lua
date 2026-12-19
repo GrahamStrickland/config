@@ -2,6 +2,7 @@ local wezterm = require "wezterm"
 local config = wezterm.config_builder()
 local act = wezterm.action
 
+config.front_end = "WebGpu"
 -- Converted from "Material Darker.itermcolors"
 config.color_schemes = {
     ["Material Darker"] = {
@@ -40,9 +41,8 @@ config.color_schemes = {
 config.color_scheme = "Material Darker"
 config.font = wezterm.font({ family = "MesloLGM Nerd Font" })
 config.font_size = 9
-config.freetype_load_flags = "NO_HINTING"
 config.freetype_load_target = "Light"
-config.freetype_render_target = "HorizontalLcd"
+config.freetype_render_target = "Normal"
 config.cell_width = 0.9
 config.default_prog = { "C:\\Program Files\\PowerShell\\7\\pwsh.exe", "-NoLogo" }
 config.default_cwd = wezterm.home_dir
@@ -125,7 +125,7 @@ local function segments_for_right_status(_, pane)
             hostname = hostname:sub(1, dot - 1)
         end
         if hostname == "" then
-            hostname = wezterm.hostnam()
+            hostname = wezterm.hostname()
         end
 
         table.insert(cells, cwd:sub(2))

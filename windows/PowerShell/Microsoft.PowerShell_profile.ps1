@@ -1,4 +1,5 @@
 # PSRreadLine - https://github.com/PowerShell/PSReadLine
+Set-PSReadLineOption -Colors @{ Command = 'Yellow'; Parameter = 'Gray'; Operator = 'White'; Variable = 'Green'; String = 'Cyan'; Comment = 'DarkGreen' }
 if ($host.Name -eq 'ConsoleHost')
 {
     Import-Module PSReadLine
