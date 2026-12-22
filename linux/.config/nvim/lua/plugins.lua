@@ -19,6 +19,7 @@ vim.pack.add({
     gh("tpope/vim-repeat"),
     gh("tpope/vim-surround"),
     gh("tpope/vim-dadbod"),
+    gh("tpope/vim-dispatch"),
     gh("tomtom/tcomment_vim"),
     gh("easymotion/vim-easymotion"),
     gh("kristijanhusak/vim-dadbod-completion"),
