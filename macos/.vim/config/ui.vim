@@ -1,3 +1,5 @@
 set termguicolors
 set background=dark
-colorscheme gruvbox
+colorscheme everforest
+highlight clear Normal
+highlight Normal guibg=NONE ctermbg=NONE

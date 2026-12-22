@@ -4,7 +4,7 @@ silent! helptags ALL    " Load help files for all plugins.
 call plug#begin()
 
 Plug 'junegunn/vim-plug'
-Plug 'morhetz/gruvbox'
+Plug 'sainnhe/everforest'
 Plug 'tpope/vim-dispatch'
 Plug 'tpope/vim-unimpaired'
 Plug 'tpope/vim-fugitive'
